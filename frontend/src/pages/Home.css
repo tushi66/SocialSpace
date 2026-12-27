@@ -1105,12 +1105,6 @@ input {
   color: #2e2e2e !important;
 }
 
-textarea{
-
-  color: #f5f1f1 !important;
-
-}
-
 input::placeholder,
 textarea::placeholder {
   color: #bdbdbd !important;
