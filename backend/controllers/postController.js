@@ -86,6 +86,47 @@ const getPosts = async (req, res) => {
     }
 };
 
+// GET LOGGED-IN USER'S POSTS
+const getMyPosts = async (req, res) => {
+    try {
+        const page = Math.max(1, parseInt(req.query.page) || 1);
+        const limit = Math.min(50, Math.max(1, parseInt(req.query.limit) || 10));
+
+        const skip = (page - 1) * limit;
+
+        const totalPosts = await Post.countDocuments({
+            user: req.user._id,
+        });
+
+        const posts = await Post.find({
+            user: req.user._id,
+        })
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit);
+
+        const totalPages = Math.ceil(totalPosts / limit);
+
+        res.status(200).json({
+            posts,
+            pagination: {
+                currentPage: page,
+                totalPages,
+                totalPosts,
+                limit,
+                hasNextPage: page < totalPages,
+                hasPrevPage: page > 1,
+            },
+        });
+    } catch (error) {
+        console.error("Get My Posts Error:", error);
+
+        res.status(500).json({
+            message: "Failed to fetch your posts",
+        });
+    }
+};
+
 // like
 
 const likePost = async (req, res) => {
@@ -206,6 +247,7 @@ const uploadToCloudinary = (buffer) => {
 module.exports = {
     createPost,
     getPosts,
+    getMyPosts,
     likePost,
     commentPost
 };

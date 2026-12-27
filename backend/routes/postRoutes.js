@@ -8,12 +8,17 @@ const upload = require("../middleware/uploadMiddleware");
 const {
     createPost,
     getPosts,
+    getMyPosts,
     likePost,
     commentPost,
 } = require("../controllers/postController");
 
 // Get all posts
 router.get("/", getPosts);
+
+// Logged-in user's posts
+router.get("/my-posts", protect, getMyPosts);
+
 
 // Create post with optional image
 router.post("/", protect, upload.single("image"), createPost);
