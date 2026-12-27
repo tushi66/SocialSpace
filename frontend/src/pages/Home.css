@@ -1101,7 +1101,7 @@ body {
 }
 
 /* Input text */
-input {
+input, textarea {
   color: #bdbdbd !important;
 }
 
