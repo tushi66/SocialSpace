@@ -24,30 +24,10 @@ SocialSpace is a full-stack social media application where users can register, l
 - Bootstrap
 - CSS
 
-### Backend
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-- JWT Authentication
-- bcryptjs
-- Multer
-- Cloudinary
-
 ## Project Structure
 
 ```text
 social-app/
-├── backend/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
-│
 ├── frontend/
 │   ├── public/
 │   ├── src/
@@ -80,33 +60,7 @@ git clone YOUR_GITHUB_REPOSITORY_URL
 cd social-app
 ```
 
-### 2. Backend Setup
-
-```bash
-cd backend
-npm install
-```
-
-Create a `.env` file using `.env.example` and configure:
-
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_cloudinary_api_secret
-```
-
-Start the backend:
-
-```bash
-npm run dev
-```
-
-The backend runs at `http://localhost:5000`.
-
-### 3. Frontend Setup
+### 2. Frontend Setup
 
 Open another terminal:
 
@@ -150,17 +104,6 @@ Base URL: `http://localhost:5000`
 | POST | `/api/posts/:id/comment` | Add a comment |
 
 Protected endpoints require a valid authentication token.
-
-## Database
-
-The application uses MongoDB with two collections:
-
-- **Users:** Stores registered user information and authentication data.
-- **Posts:** Stores post content, image URLs, likes, and comments.
-
-## Image Storage
-
-Cloudinary is used to upload and store post images. Images are stored in the `social-app-posts` folder.
 
 ## Author
 
